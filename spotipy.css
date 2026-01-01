@@ -1,0 +1,112 @@
+.brand img{
+    width: 45px;
+    height:45px;
+    border-radius: 50%;
+    padding-top: 2px;
+    padding: 0 8px;
+    
+}
+body{
+    background-color: antiquewhite;
+}
+*{
+    margin: 0;
+    padding: 0;
+}
+nav{
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+nav ul{
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    height: 50px;
+    background-color: black;
+    color: white;
+}
+nav ul li{
+    padding: 0 12px;
+}
+.brand{
+    display: flex;
+    align-items: center;
+    font-weight: bolder;
+}
+.container{
+    min-height: 60vh;
+    height: 70%;
+    background-color: black;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    width: 70%;
+    margin: 20px auto;
+    border-radius: 12px;
+    padding: 30px;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.bottom{
+    position: sticky;
+    height: 80px;
+    background-color: black;
+    bottom: 0;
+    display: flex;
+    color: white;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+#myProgressBar{
+    margin-top: 20px;
+    width: 80vw;
+    cursor: pointer;
+
+}
+.icons{
+    margin-top: 4px;
+}
+.icons i{
+    cursor: pointer;
+}
+.songItemcontainer{
+    margin-top: 74px;
+}
+.songItem{
+    height: 50px;
+    display: flex;
+    background-color: white;
+   
+    color:black;
+    margin: 12px 0;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 34px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.songItem img{
+width: 43px;
+margin: 0 23px;
+border-radius: 34px;
+}
+.timestamp{
+margin: 0 23px;
+}
+.timestamp i{
+   cursor: pointer; 
+}
+.songInfo{
+position: absolute;
+left:10vw;
+top:2.5vw;
+}
+.songInfo img{
+    opacity: 0;
+    transition: opacity 0.4s ease-in;
+}
+.volume-control{
+    right:10vw;
+    position: absolute;
+    top:2.5vw;
+}

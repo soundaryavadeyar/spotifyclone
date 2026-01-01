@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="logo.jpg"/>
+    <title>Spotify-Web Player:Music for everyone</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+
+<body class="bg-black text-white">
+
+<!-- NAVBAR -->
+<nav class="bg-gray-600 flex flex-col md:flex-row md:justify-between items-center px-6 py-3">
+
+  <div class="flex items-center gap-2">
+    <img src="logo.jpg" class="w-10 h-10 rounded-full" alt="Spotify">
+    <span class="font-bold text-xl">Spotify</span>
+  </div>
+
+  <ul class="flex space-x-6 mt-2 md:mt-0 font-semibold">
+    <li><a href="#home" class="hover:text-black">Home</a></li>
+    <li><a href="#playlist" class="hover:text-black">Playlists</a></li>
+    <li><a href="#contact" class="hover:text-black">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<section id="home"
+  class="text-center bg-gray-900 py-20 m-6 rounded-2xl hover:scale-105 duration-300">
+
+  <h1 class="text-5xl font-bold mb-6">Music for Everyone</h1>
+  <p class="text-gray-400 text-xl mb-6">
+    Stream millions of songs using Spotify Clone
+  </p>
+  <a href="2.html">
+  <button
+    class="bg-green-500 text-black px-8 py-3 rounded-full font-semibold hover:bg-green-400" >
+    Play Music
+  </button></a>
+</section>
+
+<!-- PLAYLIST -->
+<section id="playlist"
+  class="text-center bg-gray-900 m-6 rounded-2xl py-10">
+
+  <h2 class="text-4xl font-bold mb-6 text-green-500">Popular Playlists</h2>
+
+  <div class="grid md:grid-cols-3 gap-6 px-6">
+ 
+    <div class="bg-black p-6 rounded-xl hover:scale-105 duration-300">
+      <h3 class="text-xl font-semibold">top 10- global</h3>
+      <p class="text-gray-400 mt-2">Relax and enjoy</p>
+    </div>
+
+    <div class="bg-black p-6 rounded-xl hover:scale-105 duration-300">
+      <h3 class="text-xl font-semibold">kannada songs</h3>
+      <p class="text-gray-400 mt-2">Trending songs</p>
+    </div>
+
+    <div class="bg-black p-6 rounded-xl hover:scale-105 duration-300">
+      <h3 class="text-xl font-semibold">premium Explore</h3>
+      <p class="text-gray-400 mt-2">Energy boost</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact"
+  class="text-center bg-gray-900 m-6 rounded-2xl py-10">
+
+  <h2 class="text-3xl font-bold mb-4">Contact Us</h2>
+  <p class="text-gray-400 mb-6">support@spotify.com</p>
+
+  <button
+    class="border border-green-500 text-green-500 px-6 py-2 rounded-full hover:bg-green-500 hover:text-black">
+    Send Message
+  </button>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-green-500 text-black text-center py-4 font-semibold">
+  © 2025 Spotify Clone
+</footer>
+
+</body>
+</html>

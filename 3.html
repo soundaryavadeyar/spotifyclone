@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+     href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+
+    <link rel="icon" href="logo.jpg"/>
+
+    <title>Spotify-Web Player: Music for everyone</title>
+
+    <link rel="stylesheet" href="3.css"/>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-black text-white">
+
+<div class="main flex">
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar bg-gray-900 text-white">
+
+    <div class="nav">
+        <div class="nav-option flex items-center gap-3 opacity-100 text-white">
+            <i class="fa-solid fa-house"></i>
+            <a href="#" class="text-white">Home</a>
+        </div>
+
+        <div class="nav-option">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search songs..."
+              onkeyup="searchCards()"
+              class="p-2 rounded bg-gray-800 text-white outline-none focus:ring-2 focus:ring-green-500"
+            />
+        </div>
+    </div>
+
+    <div class="library">
+        <div class="options flex justify-between items-center text-gray-300">
+            <div class="lib-option nav-option flex gap-3">
+                <i class="fa-solid fa-book"></i>
+                <a href="#">Your library</a>
+            </div>
+            <div class="icons flex gap-3">
+                <i class="fa-solid fa-plus"></i>
+                <i class="fa-solid fa-arrow-right"></i>
+            </div>
+        </div>
+
+        <div class="lib-box">
+
+            <div class="box bg-[#232323] rounded-lg p-4 space-y-3">
+                <h3 class="text-white font-semibold">Create Playlist</h3>
+
+                <input
+                  type="text"
+                  id="playlistName"
+                  placeholder="Playlist name"
+                  class="w-full px-3 py-2 rounded bg-[#121212] text-white placeholder-gray-400 outline-none focus:ring-2 focus:ring-green-500"
+                />
+
+                <button
+                  onclick="createPlaylist()"
+                  class="bg-white text-black px-4 py-2 rounded-full font-semibold hover:scale-105 transition"
+                >
+                  Create
+                </button>
+
+                <h4 class="text-gray-300">Your Playlists</h4>
+                <ul id="playlistList"></ul>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="main-content bg-gray-900 text-white">
+
+    <div class="sticky-nav bg-black">
+        <div class="nav-icons text-white">
+            <i class="fa-solid fa-angle-right"></i>
+            <i class="fa-solid fa-angle-left hide"></i>
+        </div>
+
+        <div class="sticky-nav-options">
+            <a class="badge nav-item bg-white text-black rounded-full px-4 py-1" href="#premium">
+              Explore Premium
+            </a>
+
+            <button class="badge nav-item dark-badge bg-black text-white border border-gray-600 rounded-full px-4 py-1">
+              <i class="fa-solid fa-download"></i> Install App
+            </button>
+
+            <i class="fa-solid fa-user user text-white"></i>
+        </div>
+    </div>
+
+    <div class="cards">
+
+        <h2><b>RECENTLY PLAYED</b></h2>
+
+        <div class="cards-container">
+
+            <div class="card bg-gray-800 p-4 rounded-lg w-64 relative hover:bg-gray-700 transition">
+                <button class="absolute bottom-4 right-4 text-green-500">
+                    <i class="fa-solid fa-play text-3xl"></i>
+                </button>
+
+                <img src="logo.jpg" class="card-img mb-2"/>
+                <p class="card-title text-white font-semibold">Top 10 - Global</p>
+                <p class="card-info text-gray-400 text-sm">
+                    Your daily updates of the most played tracks
+                </p>
+            </div>
+
+        </div>
+
+        <h2><b>TRENDING NOW</b></h2>
+
+        <div class="cards-container">
+            <div class="card bg-gray-800 p-4 rounded-lg w-64 hover:bg-gray-700 transition">
+                <img src="logo.jpg" class="card-img mb-2"/>
+                <p class="card-title">Trending</p>
+                <p class="card-info text-gray-400">Latest songs</p>
+            </div>
+        </div>
+
+        <h2 id="premium"><b>EXPLORE PREMIUM</b></h2>
+
+        <div class="cards-container">
+            <div class="card bg-gray-800 p-4 rounded-lg w-64 hover:bg-gray-700 transition">
+                <img src="logo.jpg" class="card-img mb-2"/>
+                <p class="card-title">Premium</p>
+                <p class="card-info text-gray-400">Ad-free music</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+</div>
+
+<!-- ================= BOTTOM PLAYER ================= -->
+<div class="fixed bottom-0 left-0 w-full bg-black flex items-center gap-6 px-6 py-3 border-t border-gray-700">
+
+    <input type="range" id="myProgressBar" class="w-1/3 accent-green-500">
+
+    <div class="iconss flex gap-6 text-2xl">
+        <i class="fas fa-step-backward"></i>
+        <i class="far fa-play-circle text-4xl"></i>
+        <i class="fas fa-step-forward"></i>
+    </div>
+
+    <div class="flex items-center gap-3 ml-auto">
+        <i class="fa-solid fa-volume-high"></i>
+        <input type="range" class="accent-green-500">
+    </div>
+</div>
+
+<!-- ================= SEARCH SCRIPT ================= -->
+<script>
+function searchCards() {
+  let input = document.getElementById("searchInput").value.toLowerCase();
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    let title = card.querySelector(".card-title").innerText.toLowerCase();
+    card.style.display = title.includes(input) ? "block" : "none";
+  });
+}
+</script>
+
+<script src="playlist.js"></script>
+
+</body>
+</html>

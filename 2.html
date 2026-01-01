@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" href="logo.jpg"/>
+    <title>Spotify-Web Player:Music for everyone</title>
+    <link rel="stylesheet" href="3.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital@0;1&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+ 
+    
+</head>
+<body class=" bg-black text-white">
+    <div class="main ">
+        <div class="sidebar bg-black">
+            <div class="nav">
+                <div class="nav-option" style="opacity: 1;">
+                    <i class="fa-solid fa-house"></i>
+                    <a href="entry.html">Home</a>
+                    </div>
+                    <div class="nav-option ">
+                    <!-- <i class="fa-solid fa-magnifying-glass"></i>
+                    <a href="#" onclick="scrollToHome()">Search </a> -->
+                    <input type="text" id="searchInput"placeholder="Search songs..."onkeyup="searchSong()"class="p-2 bg-black rounded"/>
+
+                    </div>
+                   
+                </div>
+            
+            <div class="library">
+                <div class="options">
+                    <div class="lib-option nav-option">
+                        <i class="fa-solid fa-book"></i>
+                    <a href="#">Your library</a>
+
+                    </div>
+                    <div class="icons">
+                        <i class="fa-solid fa-plus"></i>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+                <div class="lib-box">
+                    <div class="box">
+                      <div class="box bg-[#232323] rounded-lg p-4 space-y-3">
+                        <h3 class="text-white font-semibold text-lg">Create Playlist</h3>
+                        <input type="text" id="playlistName" placeholder="Playlist name"
+                        class="w-full px-3 py-2 rounded-md bg-[#121212] text-white placeholder-gray-400 outline-none focus:ring-2 focus:ring-green-500"/>
+
+                        <button onclick="createPlaylist()" class="bg-white text-black font-semibold px-4 py-2 rounded-full hover:scale-105 transition">Create</button>
+                        <h4 class="text-gray-300 font-medium mt-4">Your Playlists</h4>
+                        <ul id="playlistList" class="space-y-2 max-h-40 overflow-y-auto pr-1"></ul>
+                      </div>
+                    </div>
+
+                     <div class="box">
+                        <div class="box-p1">Let's find some podcasts to follow</div>
+                        <div class="box-p2">we'll keep updated on new episodes</div>
+                        <button class="badge">browse podcasts</button>
+                    </div>
+
+                </div>
+                    </div>
+                  </div>
+    
+                  <div class="main-content">
+                    <div class="sticky-nav">
+                      <div class="nav-icons hover:scale-105">
+                        <i class="fa-solid fa-angle-right "></i>
+                        <i class="fa-solid fa-angle-left hide " ></i>
+                      </div>
+            
+            <div class="sticky-nav-options">
+                   <a class=" badge nav-item hover:scale-105" href="#premium" onclick="hell()" >Explore Premium</a>
+            <button class="badge nav-item dark-badge hover:scale-105"><i class="fa-solid fa-download" style="margin-right: 5px;"></i> Install App </button>
+            <i class="fa-solid fa-user user hover:scale-105" style="margin: 10px 25px 0px 0px;"></i>
+            </div>
+         
+        </div>
+      
+    
+
+            <div class="cards h-auto">
+
+                <h2><b id="recent">RECENTLY PLAYED</b></h2>
+                <div class="cards-container">
+                  <div class="card relative  p-4 rounded-lg w-64">
+                    <!-- Play Button --><a href="spotipy.html">
+                      <img src="top.jpg" class="card-img w-full  mb-1  hover:scale-105  hover:transition-transform duration-300" />
+                      <p class="card-title text-white font-semibold">Top 10 - global</p>
+                      <p class="card-info text-gray-400 text-sm">
+                        Your daily updates of the most played tracks
+                      </p>
+                       <button class="absolute top-4 right-4 bg-green-600 rounded-full pt-2 px-2 shadow-lg transition-opacity opacity-0 hover:opacity-100">
+                        <i class="fa-solid fa-play text-black text-2xl"></i>
+                      </button>
+                    </div>
+                  </a>
+                </div>
+
+    
+                  <h2><b id="sd">Kannada songs with artists</b></h2>
+
+                <div class="cards-container ">
+                   <a href="a1.html">
+                      <div class="card relative  p-4 rounded-lg w-64" onclick="playFromCard(0)">
+                        <img src="a2.jpg" class="card-img w-full  mb-1 hover:scale-105  hover:transition-transform duration-300" />
+                        <p class="card-title">Arjun janya</p>
+                        <p class="card-info">Popular composer blending folk, classical, and contemporary styles</p>
+                            <!-- Play Button -->
+                             <button class="absolute top-4 right-4 bg-green-600 pt-2 px-2 rounded-full shadow-lg transition-opacity opacity-0 hover:opacity-100">
+                              <i class="fa-solid fa-play text-black text-2xl"></i>
+                             </button>
+                             </a>
+                    </div>
+
+                     <a href="v1.html">
+                     <div class="card relative  p-4 rounded-lg w-64" onclick="playFromCard(1)">
+                      <img src="v1.jpg" class="card-img w-full  mb-1  hover:scale-105  hover:transition-transform duration-300" />
+                        <p class="card-title">Vijay Prakash</p>
+                        <p class="card-info">versatile singer known for classical and modern Kannada songs.</p>
+                            <!-- Play Button -->
+                             <button class="absolute top-4 right-4 bg-green-600 pt-2 px-2 rounded-full shadow-lg transition-opacity opacity-0 hover:opacity-100">
+                              <i class="fa-solid fa-play text-black text-2xl"></i>
+                            </button>
+                        </a>
+                    </div>
+
+                    <a href="anu.html">
+                      <div class="card relative  p-4 rounded-lg w-64">
+                        <img src="anu.jpg" class="card-img w-full  mb-1  hover:scale-105  hover:transition-transform duration-300" />
+                        <p class="card-title">Anuradha Bhat</p>
+                        <p class="card-info">Popular modern Kannada playback singer with a powerful voice</p>
+                            <!-- Play Button -->
+                             <button class="absolute top-4 right-4 bg-green-600 pt-2 px-2 rounded-full shadow-lg transition-opacity opacity-0 hover:opacity-100">
+                              <i class="fa-solid fa-play text-black text-2xl"></i>
+                            </button>
+                          </a>
+                    </div>
+
+                    <div class="card relative  p-4 rounded-lg w-64">
+                      <a href="s1.html">
+                        <img src="s1.jpg" class="card-img w-full  mb-1  hover:scale-105  hover:transition-transform duration-300" />
+                        <p class="card-title">Sanjith Hegde</p>
+                        <p class="card-info">Young singer popular among youth for romantic Kannada tracks.</p>
+                            <!-- Play Button -->
+                             <button class="absolute top-4 right-4 bg-green-600 pt-2 px-2 rounded-full shadow-lg transition-opacity opacity-0 hover:opacity-100">
+                              <i class="fa-solid fa-play text-black text-2xl"></i>
+                            </button>
+                       </a>
+                    </div>
+                </div>
+
+                <h2><b id="premium">EXPLORE PREMIUM</b></h2>
+                  <div class="cards-container">
+                    <a href="arj.html">
+               <div class="card relative  p-4 rounded-lg w-64">
+                <img src="arh.jpg" class="card-img w-full  mb-1  hover:scale-105  hover:transition-transform duration-300" />                       <p class="card-title">Arijit Singh</p>
+                        <p class="card-info">Indias most popular modern singer, known for romantic melodies</p>
+                           <!-- Play Button -->
+                            <button class="absolute top-4 right-4 bg-green-600 pt-2 px-2 rounded-full shadow-lg transition-opacity opacity-0 hover:opacity-100">
+                              <i class="fa-solid fa-play text-black text-2xl"></i>
+                            </button>
+                          </a>
+                        </div>
+                        
+                        <div class="card relative  p-4 rounded-lg w-64">
+                        <a href="sonu.html">
+                          <img src="sonu.jpg" class="card-img w-full  mb-1  hover:scale-105  hover:transition-transform duration-300" />
+                        <p class="card-title">Sonu Nigam </p>
+                        <p class="card-info">Versatile singer with strong presence across Indian languages.</p>
+                          <!-- Play Button -->
+                           <button class="absolute top-4 right-4 bg-green-600 pt-2 px-2 rounded-full shadow-lg transition-opacity opacity-0 hover:opacity-100">
+                            <i class="fa-solid fa-play text-black text-2xl"></i>
+                          </button>
+                        </a>
+                      </div>
+                   
+                      <div class="card relative  p-4 rounded-lg w-64">
+                    <a href="shreya.html">
+                      <img src="shr.jpg" class="card-img w-full  mb-1  hover:scale-105  hover:transition-transform duration-300" />
+                        <p class="card-title">Shreya Ghoshal </p>
+                        <p class="card-info">Melody queen of modern Indian music</p>
+                        <!-- Play Button -->
+                         <button class="absolute top-4 right-4 bg-green-600 pt-2 px-2 rounded-full shadow-lg transition-opacity opacity-0 hover:opacity-100">
+                          <i class="fa-solid fa-play text-black text-2xl"></i>
+                        </button>
+                        </a>
+                      </div>
+                    
+                      <div class="card relative  p-4 rounded-lg w-64">
+                      <a href="sp.html">
+                        <img src="sp.jpg" class="card-img w-full  mb-1  hover:scale-105  hover:transition-transform duration-300" />
+                        <p class="card-title">S. P. Balasubrahmanyam (SPB)</p>
+                        <p class="card-info"> Legendary multilingual singer with record-breaking songs.</p>
+                        <!-- Play Button -->
+                         <button class="absolute top-4 right-4 bg-green-600 pt-2 px-2 rounded-full shadow-lg transition-opacity opacity-0 hover:opacity-100">
+                          <i class="fa-solid fa-play text-black text-2xl"></i>
+                        </button>
+                        </a>
+                    </div>
+                    </div>
+                   
+                </div>
+                </div>
+               
+
+
+
+
+         
+        <div class="footer">
+            <div class="line">
+
+            </div>
+        </div>
+        </div>
+        <!-- <div class="music-player">
+            
+            <div class="player">
+                <div class="player-controls">
+                    <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    <i class="fa-solid fa-backward-step"></i>
+                    <i class="fa-solid fa-circle-play"></i>
+                    <i class="fa-solid fa-forward-step"></i>
+                    <i class="fa-regular fa-message"></i>
+
+                </div>
+                <div class="progress-bar1">
+                    <span class="curr-time">00:00</span>
+                    <input type="range" min="0" max="100" class="progress-bar2">
+                    <span class="total-time">03:33</span>
+                </div>
+            </div> -->
+               <div class="bottom d-flex align-items-center position-fixed bottom-0 w-100 gap-4">
+
+        <input type="range" name="range" id="myProgressBar" min="0" value="0" max="100">
+       <div class="iconss">
+    <i class="fas fa-3x fa-step-backward" id="previous"></i>
+    <i class="far fa-3x fa-play-circle" id="masterplay"></i>
+    <i class="fas fa-3x fa-step-forward" id="next"></i>
+</div>
+  <div class=" Volume Control "style="right:10vw; top:2.5vw; position: absolute;">
+
+ 
+<i class="fa-solid fa-volume-high ml-100 "  id="muteBtn"></i>
+  <input type="range" min="0" max="100" value="50" id="volumeBar"/>
+
+</div>
+
+ <script>
+function searchCards() {
+  let input = document.getElementById("searchInput").value.toLowerCase();
+  let cards = document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+    let title = card.querySelector(".card-title").innerText.toLowerCase();
+
+    if (title.includes(input)) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+</script>
+
+
+    <script src="spotify3.js"></script>
+</body>
+</html>
